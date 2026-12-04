@@ -14,17 +14,21 @@ class CartController extends GetxController {
   bool get isEmpty => items.isEmpty;
   int quantityOf(String menuId) => items[menuId]?.quantity ?? 0;
 
-  /// Mengembalikan false jika jumlah sudah mencapai stok.
+  /// Menambah 1 porsi menu ke keranjang.
+  /// Mengembalikan false jika menu tidak tersedia (nonaktif/habis) atau jumlah sudah mencapai stok.
   bool add(MenuItem menu) {
+    if (!menu.isAvailable) return false;
     final qty = quantityOf(menu.id);
     if (qty >= menu.stock) return false;
     items[menu.id] = CartItem(menuItem: menu, quantity: qty + 1);
     return true;
   }
 
+  /// Mengurangi 1 porsi menu dari keranjang; menghapus item jika jumlah mencapai 0.
   void decrease(MenuItem menu) {
     final qty = quantityOf(menu.id);
-    if (qty <= 1) {
+    if (qty <= 0) return;
+    if (qty == 1) {
       items.remove(menu.id);
     } else {
       items[menu.id] = CartItem(menuItem: menu, quantity: qty - 1);

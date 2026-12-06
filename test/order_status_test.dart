@@ -214,4 +214,12 @@ void main() {
     expect(cart.quantityOf('menu_2'), 0);
     expect(cart.quantityOf('menu_5'), 0);
   });
+
+  test('statistik toko menghitung omset selain ditolak dan jumlah status', () {
+    // Seed: SC-1042 (34rb), SC-1041 (20rb), SC-1039 (13rb), SC-1030 (19rb selesai),
+    // SC-1025 (10rb ditolak -> tidak masuk omset).
+    expect(role.totalOmsetHariIni, 86000);
+    expect(role.jumlahPesananAktif, 3);
+    expect(role.jumlahPesananSelesai, 1);
+  });
 }

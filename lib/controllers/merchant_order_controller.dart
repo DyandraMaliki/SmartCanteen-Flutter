@@ -4,7 +4,7 @@ import '../models/order.dart';
 import 'menu_data_controller.dart';
 import 'order_data_controller.dart';
 
-/// Pemilik: Orang 3. Proses pesanan di sisi penjual.
+///  . Proses pesanan di sisi penjual.
 class MerchantOrderController extends GetxController {
   final MenuDataController _menuData = Get.find<MenuDataController>();
   final OrderDataController _orderData = Get.find<OrderDataController>();

@@ -6,7 +6,7 @@ import 'order_data_controller.dart';
 import 'role_controller.dart';
 
 /// Mengelola daftar pesanan aktif pembeli dan pelacakan status pesanan.
-/// Pemilik: Orang 4.
+///  .
 /// Status tidak diubah otomatis di sini; perubahan hanya berasal dari aksi penjual.
 class OrderStatusController extends GetxController {
   final OrderDataController _orderData = Get.find<OrderDataController>();

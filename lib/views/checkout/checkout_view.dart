@@ -6,7 +6,7 @@ import '../../models/order.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/helpers.dart';
 
-/// Pemilik: Orang 3.
+///  .
 class CheckoutView extends GetView<CheckoutController> {
   const CheckoutView({super.key});
 

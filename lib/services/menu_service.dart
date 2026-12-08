@@ -3,7 +3,7 @@ import 'package:hive/hive.dart';
 import '../models/menu_item.dart';
 import 'menu_seed.dart';
 
-/// Akses data menu. Pemilik: Orang 1.
+/// Akses data menu.  
 class MenuService {
   static const String boxName = 'menu_box';
 

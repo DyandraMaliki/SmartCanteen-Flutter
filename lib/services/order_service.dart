@@ -3,7 +3,7 @@ import 'package:hive/hive.dart';
 import '../models/order.dart';
 import 'order_seed.dart';
 
-/// Akses data pesanan. Pemilik: Orang 3.
+/// Akses data pesanan.  .
 class OrderService {
   static const String boxName = 'order_box';
 

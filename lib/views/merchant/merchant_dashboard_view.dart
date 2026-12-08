@@ -4,7 +4,7 @@ import 'merchant_menu_tab.dart';
 import 'merchant_orders_tab.dart';
 import 'merchant_profile_tab.dart';
 
-/// Kerangka tiga tab. Pemilik: Orang 3. Isi tiap tab ada di file terpisah.
+/// Kerangka tiga tab.  . Isi tiap tab ada di file terpisah.
 class MerchantDashboardView extends StatefulWidget {
   const MerchantDashboardView({super.key});
 

@@ -9,7 +9,7 @@ import 'menu_data_controller.dart';
 /// Pilihan filter stok pada tab kelola menu.
 enum StockFilter { semua, tersedia, habis }
 
-/// Controller untuk tab Kelola Menu & Quick Stock. Pemilik: Orang 1.
+/// Controller untuk tab Kelola Menu & Quick Stock.
 class MerchantMenuController extends GetxController {
   final MenuDataController _menuData = Get.find<MenuDataController>();
 
@@ -193,9 +193,7 @@ class MerchantMenuController extends GetxController {
     if (nextStock < 0) return;
 
     final nextActive = delta > 0 && nextStock > 0 ? true : item.isActive;
-    await _menuData.save(
-      item.copyWith(stock: nextStock, isActive: nextActive),
-    );
+    await _menuData.save(item.copyWith(stock: nextStock, isActive: nextActive));
   }
 
   /// Mengatur status ketersediaan menu.
@@ -224,10 +222,7 @@ class MerchantMenuController extends GetxController {
         title: const Text('Hapus Menu'),
         content: Text('Apakah Anda yakin ingin menghapus "${item.name}"?'),
         actions: [
-          TextButton(
-            onPressed: () => tutup(),
-            child: const Text('Batal'),
-          ),
+          TextButton(onPressed: () => tutup(), child: const Text('Batal')),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.badgeLowStock,
@@ -235,10 +230,7 @@ class MerchantMenuController extends GetxController {
             onPressed: () async {
               tutup();
               await deleteMenu(item.id);
-              _showSnackbar(
-                'Menu Dihapus',
-                '${item.name} berhasil dihapus.',
-              );
+              _showSnackbar('Menu Dihapus', '${item.name} berhasil dihapus.');
             },
             child: const Text('Hapus'),
           ),

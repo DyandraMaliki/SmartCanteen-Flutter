@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../models/menu_item.dart';
 import '../services/menu_service.dart';
 
-/// Sumber data menu untuk SEMUA fitur (permanent). Pemilik: Orang 1.
+/// Sumber data menu untuk SEMUA fitur (permanent).
 /// Semua perubahan menu harus lewat sini agar halaman lain ikut diperbarui.
 class MenuDataController extends GetxController {
   final MenuService _service = MenuService();

@@ -7,7 +7,7 @@ import '../widgets/buyer_bottom_nav.dart';
 import 'cart_summary_bar.dart';
 import 'catalog_menu_card.dart';
 
-/// Halaman katalog menu pembeli. Pemilik: Orang 2.
+/// Halaman katalog menu pembeli.
 class CatalogView extends GetView<CatalogController> {
   const CatalogView({super.key});
 
@@ -187,8 +187,9 @@ class _CategoryChips extends StatelessWidget {
               labelStyle: TextStyle(
                 fontSize: 13,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color:
-                    isSelected ? AppColors.onPrimary : AppColors.textSecondary,
+                color: isSelected
+                    ? AppColors.onPrimary
+                    : AppColors.textSecondary,
               ),
             );
           });
@@ -228,16 +229,10 @@ class _EmptyCatalogState extends StatelessWidget {
           const Text(
             'Coba ubah kata kunci atau pilih kategori lain',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              color: AppColors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
           ),
           const SizedBox(height: 16),
-          OutlinedButton(
-            onPressed: onReset,
-            child: const Text('Reset Filter'),
-          ),
+          OutlinedButton(onPressed: onReset, child: const Text('Reset Filter')),
         ],
       ),
     );

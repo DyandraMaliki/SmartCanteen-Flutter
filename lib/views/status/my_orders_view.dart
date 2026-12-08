@@ -8,7 +8,7 @@ import '../../utils/helpers.dart';
 import '../widgets/buyer_bottom_nav.dart';
 import 'order_status_style.dart';
 
-/// Halaman daftar pesanan aktif pembeli. Pemilik: Orang 4.
+/// Halaman daftar pesanan aktif pembeli.  .
 class MyOrdersView extends GetView<OrderStatusController> {
   const MyOrdersView({super.key});
 

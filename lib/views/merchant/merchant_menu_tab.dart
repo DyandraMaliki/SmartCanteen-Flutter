@@ -7,7 +7,7 @@ import '../../models/menu_item.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/helpers.dart';
 
-/// Tab Kelola Menu & Stok pada dashboard penjual. Pemilik: Orang 1.
+/// Tab Kelola Menu & Stok pada dashboard penjual.
 class MerchantMenuTab extends GetView<MerchantMenuController> {
   const MerchantMenuTab({super.key});
 
@@ -87,9 +87,8 @@ class MerchantMenuTab extends GetView<MerchantMenuController> {
               const SizedBox(height: 2),
               Text(
                 'Atur harga, ketersediaan, dan jumlah porsi',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -501,11 +500,7 @@ class _StockStepper extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             child: const Padding(
               padding: EdgeInsets.all(6),
-              child: Icon(
-                Icons.add,
-                size: 16,
-                color: AppColors.secondary,
-              ),
+              child: Icon(Icons.add, size: 16, color: AppColors.secondary),
             ),
           ),
         ],

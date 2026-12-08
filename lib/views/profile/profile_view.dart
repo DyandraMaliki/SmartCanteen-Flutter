@@ -6,7 +6,7 @@ import '../../utils/app_colors.dart';
 import '../../utils/helpers.dart';
 import '../widgets/buyer_bottom_nav.dart';
 
-/// Halaman profil pembeli dengan data akun dan dialog FAQ. Pemilik: Orang 4.
+/// Halaman profil pembeli dengan data akun dan dialog FAQ.  .
 class ProfileView extends GetView<RoleController> {
   const ProfileView({super.key});
 

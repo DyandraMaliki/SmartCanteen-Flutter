@@ -9,7 +9,7 @@ import 'package:smartcanteen/models/menu_item.dart';
 import 'package:smartcanteen/models/menu_item_adapter.dart';
 import 'package:smartcanteen/services/menu_service.dart';
 
-/// Tes fitur Kelola Menu (MenuService & MerchantMenuController). Pemilik: Orang 1.
+/// Tes fitur Kelola Menu (MenuService & MerchantMenuController).
 void main() {
   late Directory dir;
   late MenuService service;
@@ -62,11 +62,7 @@ void main() {
   group('MenuService CRUD', () {
     test('create dan read mengurutkan menu terbaru di atas', () async {
       final lama = buildSample(id: 'menu_1', name: 'Soto Ayam', createdAt: 100);
-      final baru = buildSample(
-        id: 'menu_2',
-        name: 'Nasi Uduk',
-        createdAt: 200,
-      );
+      final baru = buildSample(id: 'menu_2', name: 'Nasi Uduk', createdAt: 200);
 
       await service.create(lama);
       await service.create(baru);
@@ -81,29 +77,35 @@ void main() {
       expect(all.last.id, 'menu_1');
     });
 
-    test('update mengubah data menu dan bertahan setelah box dibuka ulang',
-        () async {
-      final awal = buildSample(id: 'menu_upd', name: 'Mie Ayam', price: 11000);
-      await service.create(awal);
+    test(
+      'update mengubah data menu dan bertahan setelah box dibuka ulang',
+      () async {
+        final awal = buildSample(
+          id: 'menu_upd',
+          name: 'Mie Ayam',
+          price: 11000,
+        );
+        await service.create(awal);
 
-      final diubah = awal.copyWith(
-        name: 'Mie Ayam Bakso',
-        price: 16000,
-        stock: 0,
-        isActive: false,
-      );
-      await service.update(diubah);
+        final diubah = awal.copyWith(
+          name: 'Mie Ayam Bakso',
+          price: 16000,
+          stock: 0,
+          isActive: false,
+        );
+        await service.update(diubah);
 
-      await Hive.box<MenuItem>(MenuService.boxName).close();
-      await Hive.openBox<MenuItem>(MenuService.boxName);
+        await Hive.box<MenuItem>(MenuService.boxName).close();
+        await Hive.openBox<MenuItem>(MenuService.boxName);
 
-      final hasil = service.getById('menu_upd');
-      expect(hasil, isNotNull);
-      expect(hasil!.name, 'Mie Ayam Bakso');
-      expect(hasil.price, 16000);
-      expect(hasil.stock, 0);
-      expect(hasil.isActive, isFalse);
-    });
+        final hasil = service.getById('menu_upd');
+        expect(hasil, isNotNull);
+        expect(hasil!.name, 'Mie Ayam Bakso');
+        expect(hasil.price, 16000);
+        expect(hasil.stock, 0);
+        expect(hasil.isActive, isFalse);
+      },
+    );
 
     test('delete menghapus menu dari Hive', () async {
       final item = buildSample(id: 'menu_del');
@@ -188,96 +190,91 @@ void main() {
       expect(dataController.menus, isEmpty);
     });
 
-    test('pencarian nama/kategori dan filter stok bekerja sesuai aturan',
-        () async {
-      await dataController.save(
-        buildSample(
-          id: 'm1',
-          name: 'Nasi Goreng',
-          category: 'Lunch',
-          stock: 10,
-          isActive: true,
-          createdAt: 3,
-        ),
-      );
-      await dataController.save(
-        buildSample(
-          id: 'm2',
-          name: 'Es Jeruk',
-          category: 'Drinks',
-          stock: 0,
-          isActive: false,
-          createdAt: 2,
-        ),
-      );
-      await dataController.save(
-        buildSample(
-          id: 'm3',
-          name: 'Pisang Goreng',
-          category: 'Snacks',
-          stock: 5,
-          isActive: false,
-          createdAt: 1,
-        ),
-      );
+    test(
+      'pencarian nama/kategori dan filter stok bekerja sesuai aturan',
+      () async {
+        await dataController.save(
+          buildSample(
+            id: 'm1',
+            name: 'Nasi Goreng',
+            category: 'Lunch',
+            stock: 10,
+            isActive: true,
+            createdAt: 3,
+          ),
+        );
+        await dataController.save(
+          buildSample(
+            id: 'm2',
+            name: 'Es Jeruk',
+            category: 'Drinks',
+            stock: 0,
+            isActive: false,
+            createdAt: 2,
+          ),
+        );
+        await dataController.save(
+          buildSample(
+            id: 'm3',
+            name: 'Pisang Goreng',
+            category: 'Snacks',
+            stock: 5,
+            isActive: false,
+            createdAt: 1,
+          ),
+        );
 
-      expect(menuController.totalMenuCount, 3);
-      expect(menuController.availableMenuCount, 1);
-      expect(menuController.outOfStockMenuCount, 2);
+        expect(menuController.totalMenuCount, 3);
+        expect(menuController.availableMenuCount, 1);
+        expect(menuController.outOfStockMenuCount, 2);
 
-      menuController.setStockFilter(StockFilter.tersedia);
-      expect(menuController.filteredMenus.map((e) => e.id), ['m1']);
+        menuController.setStockFilter(StockFilter.tersedia);
+        expect(menuController.filteredMenus.map((e) => e.id), ['m1']);
 
-      menuController.setStockFilter(StockFilter.habis);
-      expect(menuController.filteredMenus.map((e) => e.id), ['m2', 'm3']);
+        menuController.setStockFilter(StockFilter.habis);
+        expect(menuController.filteredMenus.map((e) => e.id), ['m2', 'm3']);
 
-      menuController.setStockFilter(StockFilter.semua);
-      menuController.setSearchQuery('drinks');
-      expect(menuController.filteredMenus.map((e) => e.id), ['m2']);
+        menuController.setStockFilter(StockFilter.semua);
+        menuController.setSearchQuery('drinks');
+        expect(menuController.filteredMenus.map((e) => e.id), ['m2']);
 
-      menuController.setSearchQuery('pisang');
-      expect(menuController.filteredMenus.map((e) => e.id), ['m3']);
-    });
+        menuController.setSearchQuery('pisang');
+        expect(menuController.filteredMenus.map((e) => e.id), ['m3']);
+      },
+    );
 
-    test('tambah/kurangi stok tidak di bawah 0 dan switch ketersediaan',
-        () async {
-      final item = buildSample(id: 'm_stok', stock: 1, isActive: true);
-      await dataController.save(item);
+    test(
+      'tambah/kurangi stok tidak di bawah 0 dan switch ketersediaan',
+      () async {
+        final item = buildSample(id: 'm_stok', stock: 1, isActive: true);
+        await dataController.save(item);
 
-      await menuController.adjustStock(
-        dataController.getById('m_stok')!,
-        -1,
-      );
-      expect(dataController.getById('m_stok')!.stock, 0);
+        await menuController.adjustStock(dataController.getById('m_stok')!, -1);
+        expect(dataController.getById('m_stok')!.stock, 0);
 
-      // Kurangi lagi saat stok 0 harus tetap 0.
-      await menuController.adjustStock(
-        dataController.getById('m_stok')!,
-        -1,
-      );
-      expect(dataController.getById('m_stok')!.stock, 0);
+        // Kurangi lagi saat stok 0 harus tetap 0.
+        await menuController.adjustStock(dataController.getById('m_stok')!, -1);
+        expect(dataController.getById('m_stok')!.stock, 0);
 
-      // Tidak bisa diaktifkan saat stok masih 0.
-      final activated = await menuController.setAvailability(
-        dataController.getById('m_stok')!,
-        true,
-      );
-      expect(activated, isFalse);
+        // Tidak bisa diaktifkan saat stok masih 0.
+        final activated = await menuController.setAvailability(
+          dataController.getById('m_stok')!,
+          true,
+        );
+        expect(activated, isFalse);
 
-      // Tambah stok jadi 1 mengaktifkan kembali dan bisa dimatikan manual.
-      await menuController.adjustStock(
-        dataController.getById('m_stok')!,
-        1,
-      );
-      expect(dataController.getById('m_stok')!.stock, 1);
-      expect(dataController.getById('m_stok')!.isActive, isTrue);
+        // Tambah stok jadi 1 mengaktifkan kembali dan bisa dimatikan manual.
+        await menuController.adjustStock(dataController.getById('m_stok')!, 1);
+        expect(dataController.getById('m_stok')!.stock, 1);
+        expect(dataController.getById('m_stok')!.isActive, isTrue);
 
-      final deactivated = await menuController.setAvailability(
-        dataController.getById('m_stok')!,
-        false,
-      );
-      expect(deactivated, isTrue);
-      expect(dataController.getById('m_stok')!.isActive, isFalse);
-    });
+        final deactivated = await menuController.setAvailability(
+          dataController.getById('m_stok')!,
+          false,
+        );
+        expect(deactivated, isTrue);
+        expect(dataController.getById('m_stok')!.isActive, isFalse);
+      },
+    );
   });
 }

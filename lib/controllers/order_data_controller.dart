@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../models/order.dart';
 import '../services/order_service.dart';
 
-/// Sumber data pesanan untuk SEMUA fitur (permanent). Pemilik: Orang 3.
+/// Sumber data pesanan untuk SEMUA fitur (permanent).  .
 class OrderDataController extends GetxController {
   final OrderService _service = OrderService();
 

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import '../models/cart_item.dart';
 import '../models/menu_item.dart';
 
-/// Keranjang belanja (permanent). Pemilik: Orang 2.
+
 /// Orang 3 membaca items dan totalPrice, lalu memanggil clear() saat checkout.
 class CartController extends GetxController {
   /// key = id menu

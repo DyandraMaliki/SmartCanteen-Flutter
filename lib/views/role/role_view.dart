@@ -5,7 +5,7 @@ import '../../controllers/role_controller.dart';
 import '../../models/user.dart';
 import '../../utils/app_colors.dart';
 
-/// Halaman pemilihan peran (Mahasiswa / Penjual). Pemilik: Orang 4.
+/// Halaman pemilihan peran (Mahasiswa / Penjual).  .
 class RoleView extends GetView<RoleController> {
   const RoleView({super.key});
 

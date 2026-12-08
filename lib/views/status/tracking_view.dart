@@ -8,7 +8,7 @@ import '../../utils/app_colors.dart';
 import '../../utils/helpers.dart';
 import 'order_status_style.dart';
 
-/// Halaman pelacakan status satu pesanan. Pemilik: Orang 4.
+/// Halaman pelacakan status satu pesanan.  .
 class TrackingView extends GetView<OrderStatusController> {
   const TrackingView({super.key});
 
@@ -339,13 +339,15 @@ class _HorizontalTimelineCard extends StatelessWidget {
           final circleColor = isCurrent
               ? activeColor
               : isPassed
-                  ? activeColor.withValues(alpha: 0.25)
-                  : AppColors.surfaceVariant;
+              ? activeColor.withValues(alpha: 0.25)
+              : AppColors.surfaceVariant;
 
-          final leftLineColor =
-              index <= currentIndex ? activeColor : AppColors.border;
-          final rightLineColor =
-              index < currentIndex ? activeColor : AppColors.border;
+          final leftLineColor = index <= currentIndex
+              ? activeColor
+              : AppColors.border;
+          final rightLineColor = index < currentIndex
+              ? activeColor
+              : AppColors.border;
 
           return Expanded(
             child: Column(
@@ -376,14 +378,14 @@ class _HorizontalTimelineCard extends StatelessWidget {
                         isPassed
                             ? Icons.check
                             : isCurrent
-                                ? Icons.circle
-                                : Icons.circle_outlined,
+                            ? Icons.circle
+                            : Icons.circle_outlined,
                         size: isCurrent ? 12 : 15,
                         color: isCurrent
                             ? AppColors.onPrimary
                             : isPassed
-                                ? activeColor
-                                : AppColors.textSecondary,
+                            ? activeColor
+                            : AppColors.textSecondary,
                       ),
                     ),
                     Expanded(
@@ -461,10 +463,7 @@ class _RejectedStatusCard extends StatelessWidget {
           const Text(
             'Pesanan ini tidak dapat diproses. Stok menu telah dikembalikan ke kantin.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              color: AppColors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
           ),
         ],
       ),

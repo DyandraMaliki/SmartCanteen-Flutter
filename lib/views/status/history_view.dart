@@ -9,7 +9,7 @@ import '../../utils/helpers.dart';
 import '../widgets/buyer_bottom_nav.dart';
 import 'order_status_style.dart';
 
-/// Halaman riwayat pesanan selesai dan ditolak. Pemilik: Orang 4.
+/// Halaman riwayat pesanan selesai dan ditolak.  .
 class HistoryView extends GetView<HistoryController> {
   const HistoryView({super.key});
 

@@ -6,7 +6,7 @@ import '../routes/app_routes.dart';
 import 'cart_controller.dart';
 import 'order_data_controller.dart';
 
-/// Simulasi pemilihan peran (permanent). Pemilik: Orang 4.
+/// Simulasi pemilihan peran (permanent).  .
 class RoleController extends GetxController {
   static const mahasiswa = User(
     id: 'user_mhs_1',
@@ -37,8 +37,7 @@ class RoleController extends GetxController {
       Get.find<OrderDataController>().orders.where((o) => o.isActive).length;
 
   /// Jumlah pesanan yang sudah selesai.
-  int get jumlahPesananSelesai => Get.find<OrderDataController>()
-      .orders
+  int get jumlahPesananSelesai => Get.find<OrderDataController>().orders
       .where((o) => o.status == OrderStatus.selesai)
       .length;
 

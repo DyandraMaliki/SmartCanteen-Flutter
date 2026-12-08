@@ -5,7 +5,7 @@ import '../../models/order_item.dart';
 import '../../utils/app_colors.dart';
 import '../../utils/helpers.dart';
 
-/// Pemilik: Orang 3. Kartu satu pesanan beserta tombol aksinya.
+///  . Kartu satu pesanan beserta tombol aksinya.
 class MerchantOrderCard extends StatelessWidget {
   const MerchantOrderCard({
     super.key,

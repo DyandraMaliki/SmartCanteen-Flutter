@@ -19,12 +19,11 @@ class ReorderResult {
     required this.limitedItems,
   });
 
-  bool get hasSkipped =>
-      unavailableItems.isNotEmpty || limitedItems.isNotEmpty;
+  bool get hasSkipped => unavailableItems.isNotEmpty || limitedItems.isNotEmpty;
 }
 
 /// Mengelola riwayat pesanan (selesai/ditolak) dan fitur Pesan Lagi.
-/// Pemilik: Orang 4.
+///  .
 class HistoryController extends GetxController {
   final OrderDataController _orderData = Get.find<OrderDataController>();
   final MenuDataController _menuData = Get.find<MenuDataController>();

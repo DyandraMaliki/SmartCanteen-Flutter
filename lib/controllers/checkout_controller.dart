@@ -9,7 +9,7 @@ import 'menu_data_controller.dart';
 import 'order_data_controller.dart';
 import 'role_controller.dart';
 
-/// Pemilik: Orang 3. Metode bayar dan pembuatan pesanan.
+///Metode bayar dan pembuatan pesanan.
 class CheckoutController extends GetxController {
   final CartController _cart = Get.find<CartController>();
   final MenuDataController _menuData = Get.find<MenuDataController>();

@@ -6,7 +6,7 @@ import '../../utils/app_colors.dart';
 import '../../utils/helpers.dart';
 
 /// Tab profil toko dan statistik hari ini pada dashboard penjual.
-/// Pemilik: Orang 4.
+///  .
 class MerchantProfileTab extends GetView<RoleController> {
   const MerchantProfileTab({super.key});
 

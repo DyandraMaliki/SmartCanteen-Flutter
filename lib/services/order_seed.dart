@@ -1,7 +1,7 @@
 import '../models/order.dart';
 import '../models/order_item.dart';
 
-/// Data awal pesanan. Pemilik: Orang 3.
+/// Data awal pesanan.  .
 List<Order> orderSeed() {
   Order order(
     int no,

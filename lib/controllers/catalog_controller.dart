@@ -8,7 +8,7 @@ import 'cart_controller.dart';
 import 'menu_data_controller.dart';
 import 'role_controller.dart';
 
-/// Controller katalog menu pembeli. Pemilik: Orang 2.
+/// Controller katalog menu pembeli.
 class CatalogController extends GetxController {
   final MenuDataController _menuDataController = Get.find<MenuDataController>();
   final CartController _cartController = Get.find<CartController>();
